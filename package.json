@@ -1,0 +1,26 @@
+{
+  "name": "suplementos-proto",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx scripts/test-parse.ts && tsx scripts/test-curated.ts && tsx scripts/test-promo.ts && tsx scripts/test-report.ts",
+    "prebuild": "npm test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.1",
+    "next": "15.5.7",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.19.4",
+    "typescript": "^5"
+  }
+}
