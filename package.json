@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx scripts/test-parse.ts && tsx scripts/test-curated.ts && tsx scripts/test-promo.ts && tsx scripts/test-report.ts",
+    "test": "tsx scripts/test-parse.ts && tsx scripts/test-curated.ts && tsx scripts/test-promo.ts && tsx scripts/test-report.ts && FIXTURE=1 tsx scripts/test-site.ts",
     "prebuild": "npm test",
     "typecheck": "tsc --noEmit"
   },

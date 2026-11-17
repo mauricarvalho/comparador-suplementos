@@ -1,8 +1,8 @@
-# Protótipo de dados — comparador de suplementos (fase de decisão)
+# Rótulo Real — comparador de suplementos (protótipo)
 
 Coleta anúncios de whey/creatina/albumina no Mercado Livre, extrai peso, unidades, sabor, tipo e marca, casa com uma
 tabela curada de rótulos, guarda histórico diário de preço e gera um relatório que decide "vale seguir ou não".
-Sem site público, sem marca, sem domínio. Projeto, banco e chaves separados do site de pneus.
+Inclui o site (ranking por categoria, página de marca, página de produto com alerta e custo por dia, índice mensal, metodologia). Sem domínio registrado ainda. Projeto, banco e chaves separados do site de pneus.
 
 ## Configurar (uma vez)
 
@@ -45,3 +45,17 @@ Para me devolver o resultado: baixe o `report?format=md` (ou o CSV) e anexe no c
 ## Tabela curada: regra de ouro
 
 Nenhum valor de `dose_g`/`proteina_g` vai ao público sem `verificado: true` e `fonte` (foto do rótulo). Até lá o relatório marca o R$/100 g de proteína como estimativa. Conteúdo é só dado de rótulo; nenhuma alegação de saúde.
+
+## Site
+
+| página | o que mostra |
+|---|---|
+| `/`, `/whey`, `/creatina`, … | ranking por R$/100 g de proteína (ou R$/kg), filtro por sabor, métrica alternável, fotos do anúncio, excluídos com motivo |
+| `/marca`, `/marca/<slug>` | contagens de honestidade dos anúncios, loja oficial vs. revendas, mapa de tamanhos, reformulações do rótulo (`revisoes` em `curated.json`) |
+| `/produto/<id>` | melhor anúncio, "esse preço é bom?" (percentil 90 dias), custo por dia, todos os anúncios, alerta por preço de proteína |
+| `/indice` | índice mensal por categoria (mediana dos mínimos diários) |
+| `/metodologia` | como os números são feitos |
+
+**Ver o site sem banco:** `FIXTURE=1 npm run dev` (dados fictícios, faixa vermelha no topo). Nunca ligue `FIXTURE` na Vercel.
+
+**Alertas por e-mail** (opcional): `RESEND_API_KEY` e `EMAIL_FROM` (e-mail da marca em domínio verificado no Resend). Sem eles o cadastro fica registrado e nada é enviado. Confirmação e cancelamento em `/alerta?token=…`.

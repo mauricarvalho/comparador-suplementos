@@ -8,9 +8,13 @@ export type Curated = {
   id: string; marca: string; produto: string; categoria: string; tipo: string | null;
   dose_g: number; proteina_g: number | null; pesos_g: number[]; re: string; not?: string;
   verificado: boolean; fonte: string; obs?: string;
+  /** Rótulos anteriores (reformulações), do mais antigo para o atual. `desde` = AAAA-MM em que o rótulo passou a valer. */
+  revisoes?: { desde: string; dose_g: number; proteina_g: number | null; fonte?: string }[];
 };
 
 export const CURATED: Curated[] = (raw as { produtos: Curated[] }).produtos;
+
+export const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
 const compiled = CURATED.map((c) => ({ c, re: new RegExp(c.re), not: c.not ? new RegExp(c.not) : null }));

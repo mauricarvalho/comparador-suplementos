@@ -75,9 +75,9 @@ export async function crawlQuery(q: string, opts: { pages?: number; limit?: numb
             const itemId = String(src.item_id);
             if (seenItems.has(itemId)) continue;
             seenItems.add(itemId);
-            const itRes = await fetch(`https://api.mercadolibre.com/items/${itemId}?attributes=price,original_price,shipping,seller_id,sold_quantity,permalink,thumbnail,status,title,attributes,domain_id`, { headers, cache: "no-store" });
+            const itRes = await fetch(`https://api.mercadolibre.com/items/${itemId}?attributes=price,original_price,shipping,seller_id,sold_quantity,permalink,thumbnail,status,title,attributes,domain_id,official_store_id`, { headers, cache: "no-store" });
             if (st.status.item === null) st.status.item = itRes.status;
-            const it: (Src & { domain_id?: string }) | null = itRes.ok ? await itRes.json() : null;
+            const it: (Src & { domain_id?: string; official_store_id?: number | string | null }) | null = itRes.ok ? await itRes.json() : null;
             if (it?.status && it.status !== "active") continue;
             const title = it?.title || src.title || c.name;
             const itemAttrs: MlAttr[] = Array.isArray(it?.attributes) ? it!.attributes! : Array.isArray(src.attributes) ? src.attributes : [];
@@ -97,6 +97,7 @@ export async function crawlQuery(q: string, opts: { pages?: number; limit?: numb
               attrs: (() => { const a = attrSummary(merged); return Object.keys(a).length ? a : null; })(),
               attrs_raw: { item: itemAttrs.map(slim), catalog: catAttrs.map(slim) },
               parsed, curated_id: m?.id ?? null, weight_known: m?.weightKnown ?? null,
+              official_store_id: it?.official_store_id != null ? String(it.official_store_id) : null,
             });
           }
         } catch { /* um produto com falha não derruba a query */ }

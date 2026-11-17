@@ -1,6 +1,7 @@
 import { crawlQuery, QUERIES, type QueryStats } from "@/lib/ml";
 import { isAuthorized } from "@/lib/admin";
 import { getSetting, setSetting, recordCrawlRun } from "@/lib/db";
+import { dispatchAlerts } from "@/lib/alerts";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300; // Vercel Pro
@@ -28,5 +29,6 @@ export async function GET(req: Request) {
   const ok = Object.values(results).filter((r): r is QueryStats => typeof r !== "string");
   const totals = { queries: done, items: ok.reduce((a, r) => a + r.items, 0), priced: ok.reduce((a, r) => a + r.priced, 0), errors: Object.values(results).filter((r) => typeof r === "string").length, seconds: Math.round((Date.now() - startedAt.getTime()) / 1000) };
   await recordCrawlRun({ started_at: startedAt, items: totals.items, errors: totals.errors, detail: results }).catch(() => {});
-  return Response.json({ totals, nextCursor: (cursor + done) % QUERIES.length, results });
+  const alerts = await dispatchAlerts(process.env.SITE_URL || url.origin).catch((e) => ({ error: String(e) }));
+  return Response.json({ totals, nextCursor: (cursor + done) % QUERIES.length, alerts, results });
 }
