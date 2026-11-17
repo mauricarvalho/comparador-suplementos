@@ -9,7 +9,7 @@ export const maxDuration = 300; // Vercel Pro
 /** Cron 2×/dia (vercel.json) ou manual (?token=ADMIN_TOKEN). Rodízio de queries com orçamento de tempo:
  *  começa onde a última execução parou. ?q=whey+protein força uma query só; ?pages=1 reduz a profundidade. */
 export async function GET(req: Request) {
-  if (!isAuthorized(req)) return new Response("Unauthorized", { status: 401 });
+  if (!(await isAuthorized(req))) return new Response("Unauthorized", { status: 401 });
   const startedAt = new Date();
   const url = new URL(req.url);
   const budgetMs = (Number(process.env.CRAWL_BUDGET_SEC) || 240) * 1000;

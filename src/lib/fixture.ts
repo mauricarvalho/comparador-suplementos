@@ -4,7 +4,7 @@ import { CURATED } from "./curated";
 import { parseListing } from "./parse";
 import type { ListingRow, SnapRow } from "./db";
 
-export const FIXTURE_ON = process.env.FIXTURE === "1";
+// FIXTURE=1 (só local) é lido em admin.mockMode(); aqui fica só o gerador.
 
 let seed = 20261117;
 const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };

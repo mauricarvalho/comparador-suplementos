@@ -5,7 +5,8 @@ import { activeListings, snapshots, type ListingRow, type SnapRow } from "./db";
 import { CURATED, curatedById, slugify, type Curated } from "./curated";
 import { metrics, type Metrics } from "./normalize";
 import { classifyPromo, type PromoVerdict } from "./promo";
-import { FIXTURE_ON, fixtureData } from "./fixture";
+import { fixtureData } from "./fixture";
+import { mockMode } from "./admin";
 import type { Category, Flag } from "./parse";
 
 export const CATEGORIES: { slug: string; cat: Category; nome: string; metricaPrincipal: "proteina" | "kg" }[] = [
@@ -20,7 +21,8 @@ export const categoryBySlug = (slug: string) => CATEGORIES.find((c) => c.slug ==
 export type Listing = ListingRow & { m: Metrics; curated: Curated | null; official: boolean; brandSlug: string | null };
 
 export const loadAll = cache(async (): Promise<{ rows: Listing[]; snaps: SnapRow[] }> => {
-  const { rows, snaps } = FIXTURE_ON ? fixtureData() : { rows: await activeListings(7), snaps: await snapshots(90) };
+  // Fictício só com FIXTURE=1 (local) ou para o admin logado que ligou o modo mockup; o resto do mundo vê o banco.
+  const { rows, snaps } = (await mockMode()) ? fixtureData() : { rows: await activeListings(7), snaps: await snapshots(90) };
   const enriched: Listing[] = rows.map((r) => ({ ...r, m: metrics(r.price, r.parsed, r.curated_id), curated: r.curated_id ? curatedById(r.curated_id) || null : null, official: !!r.official_store_id || /loja oficial/i.test(r.seller || ""), brandSlug: r.parsed.brand ? slugify(r.parsed.brand) : null }));
   return { rows: enriched, snaps };
 });

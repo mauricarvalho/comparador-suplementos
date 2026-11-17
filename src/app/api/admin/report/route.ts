@@ -7,7 +7,7 @@ export const maxDuration = 60;
 
 /** ?format=json (padrão) | md. ?days=7 define a janela de "ativo". */
 export async function GET(req: Request) {
-  if (!isAuthorized(req)) return new Response("Unauthorized", { status: 401 });
+  if (!(await isAuthorized(req))) return new Response("Unauthorized", { status: 401 });
   const url = new URL(req.url);
   const days = Number(url.searchParams.get("days")) || 7;
   const [rows, snaps, runs] = await Promise.all([activeListings(days), snapshots(45), lastRuns(10)]);

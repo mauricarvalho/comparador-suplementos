@@ -56,6 +56,8 @@ Nenhum valor de `dose_g`/`proteina_g` vai ao público sem `verificado: true` e `
 | `/indice` | índice mensal por categoria (mediana dos mínimos diários) |
 | `/metodologia` | como os números são feitos |
 
-**Ver o site sem banco:** `FIXTURE=1 npm run dev` (dados fictícios, faixa vermelha no topo). Nunca ligue `FIXTURE` na Vercel.
+**Admin:** `/admin/login` com o `ADMIN_TOKEN` → painel com status da coleta, botões (coleta, re-parse, relatório, export, autorizar ML) e o interruptor **“ver site com dados fictícios”**, que vale só para a sua sessão (cookie + sessão de admin); visitantes e o cron sempre usam o banco.
+
+**Ver o site sem banco (local):** `FIXTURE=1 npm run dev` (dados fictícios, faixa vermelha no topo). Nunca ligue `FIXTURE` na Vercel.
 
 **Alertas por e-mail** (opcional): `RESEND_API_KEY` e `EMAIL_FROM` (e-mail da marca em domínio verificado no Resend). Sem eles o cadastro fica registrado e nada é enviado. Confirmação e cancelamento em `/alerta?token=…`.

@@ -8,7 +8,7 @@ export const maxDuration = 300;
 
 /** Re-roda o parser e o matcher sobre título + ficha já gravados. Mudou regra ou tabela curada? Deploy + esta rota, sem recrawl. */
 export async function GET(req: Request) {
-  if (!isAuthorized(req)) return new Response("Unauthorized", { status: 401 });
+  if (!(await isAuthorized(req))) return new Response("Unauthorized", { status: 401 });
   const rows = await allForReparse();
   let changed = 0;
   for (const r of rows) {

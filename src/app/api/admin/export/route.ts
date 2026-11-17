@@ -9,7 +9,7 @@ const csvCell = (v: unknown) => { const s = v == null ? "" : String(v); return /
 
 /** CSV para análise offline. ?what=listings (padrão) | snapshots. Separador ';' (Excel pt-BR abre direto). */
 export async function GET(req: Request) {
-  if (!isAuthorized(req)) return new Response("Unauthorized", { status: 401 });
+  if (!(await isAuthorized(req))) return new Response("Unauthorized", { status: 401 });
   const url = new URL(req.url);
   const what = url.searchParams.get("what") || "listings";
   let lines: string[];
